@@ -1,0 +1,62 @@
+<Window x:Class="MATCHPOINT.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MATCHPOINT" Height="780" Width="1280" MinHeight="650" MinWidth="1050" WindowStartupLocation="CenterScreen" Background="#101216" Foreground="#E9EDF2">
+<Window.Resources>
+ <Style x:Key="NavButton" TargetType="Button"><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="16,12"/><Setter Property="Margin" Value="0,3"/></Style>
+ <Style TargetType="DataGrid"><Setter Property="Background" Value="#181C22"/><Setter Property="Foreground" Value="#E9EDF2"/><Setter Property="BorderThickness" Value="0"/><Setter Property="RowBackground" Value="#181C22"/><Setter Property="AlternatingRowBackground" Value="#1C2128"/><Setter Property="GridLinesVisibility" Value="None"/><Setter Property="HeadersVisibility" Value="Column"/><Setter Property="CanUserAddRows" Value="False"/><Setter Property="SelectionMode" Value="Extended"/><Setter Property="SelectionUnit" Value="FullRow"/></Style>
+ <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#20252D"/><Setter Property="Foreground" Value="#929BA8"/><Setter Property="Padding" Value="12,14"/><Setter Property="BorderThickness" Value="0"/></Style>
+ <Style TargetType="DataGridCell"><Setter Property="Padding" Value="12,12"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#E9EDF2"/></Style>
+</Window.Resources>
+<Grid>
+ <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+ <Border Grid.Column="0" Background="#15191F" BorderBrush="#2B313B" BorderThickness="0,0,1,0">
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Top" Margin="22,26,18,26">
+    <StackPanel Orientation="Horizontal"><Border Width="30" Height="30" Background="#D6FF3F" CornerRadius="7" VerticalAlignment="Center"><TextBlock Text="M" Foreground="#101216" FontWeight="Black" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Text="MATCHPOINT" FontSize="17" FontWeight="Bold" Margin="10,4,0,0" CharacterSpacing="70"/></StackPanel>
+    <TextBlock Text="COUNTER-STRIKE 2" Foreground="#7E8997" FontSize="10" FontWeight="Bold" Margin="2,10,0,0" CharacterSpacing="120"/>
+   </StackPanel>
+   <StackPanel>
+    <TextBlock Text="WORKSPACE" Foreground="#697482" FontSize="10" FontWeight="Bold" Margin="22,0,0,10" CharacterSpacing="100"/>
+    <Button Style="{StaticResource NavButton}" Content="▦    All matches" Foreground="#D6FF3F"/>
+    <Button Style="{StaticResource NavButton}" Content="◉    Live now"/>
+    <Button Style="{StaticResource NavButton}" Content="☆    Following"/>
+    <Button Style="{StaticResource NavButton}" Content="◷    Results"/>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="18">
+    <Border Background="#20252D" CornerRadius="9" Padding="12">
+     <StackPanel><TextBlock Text="DATA SOURCE" Foreground="#7E8997" FontSize="10" FontWeight="Bold"/><TextBlock Text="HLTV.org" FontWeight="SemiBold" Margin="0,6,0,2"/><TextBlock x:Name="ConnectionText" Text="Not connected" Foreground="#E4B86A" FontSize="11"/></StackPanel>
+    </Border>
+    <TextBlock Text="MATCHPOINT 2.0  •  BETA" Foreground="#65707D" FontSize="10" Margin="2,14,0,0"/>
+   </StackPanel>
+  </DockPanel>
+ </Border>
+ <Grid Grid.Column="1" Margin="30,25,30,24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid Grid.Row="0">
+   <StackPanel><TextBlock Text="MATCH CENTER" Foreground="#D6FF3F" FontSize="10" FontWeight="Bold" CharacterSpacing="150"/><TextBlock Text="Matches" FontSize="30" FontWeight="Bold" Margin="0,5,0,0"/><TextBlock Text="Follow the matches that matter." Foreground="#929BA8" Margin="0,4,0,0"/></StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <TextBox x:Name="SearchBox" Width="220" Height="38" Background="#20252D" Foreground="#E9EDF2" BorderBrush="#343C48" Padding="10" VerticalContentAlignment="Center" TextChanged="SearchBox_TextChanged"/>
+    <Button Content="↻  Refresh" Margin="10,0,0,0" Click="Refresh_Click" Background="#D6FF3F" Foreground="#101216" BorderBrush="#D6FF3F"/>
+   </StackPanel>
+  </Grid>
+  <Grid Grid.Row="1" Margin="0,25,0,18">
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+   <Border Background="#181C22" CornerRadius="9" Padding="16" Margin="0,0,10,0"><StackPanel><TextBlock Text="MATCHES FOUND" Foreground="#929BA8" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="TotalText" Text="—" FontSize="25" FontWeight="Bold" Margin="0,5,0,0"/></StackPanel></Border>
+   <Border Grid.Column="1" Background="#181C22" CornerRadius="9" Padding="16" Margin="5,0"><StackPanel><TextBlock Text="FOLLOWING" Foreground="#929BA8" FontSize="10" FontWeight="Bold"/><TextBlock x:Name="FollowingText" Text="0" FontSize="25" FontWeight="Bold" Margin="0,5,0,0"/></StackPanel></Border>
+   <Border Grid.Column="2" Background="#181C22" CornerRadius="9" Padding="16" Margin="10,0,0,0"><StackPanel><TextBlock Text="AUTO REFRESH" Foreground="#929BA8" FontSize="10" FontWeight="Bold"/><TextBlock Text="60 seconds" FontSize="25" FontWeight="Bold" Margin="0,5,0,0"/></StackPanel></Border>
+  </Grid>
+  <Border Grid.Row="2" Background="#181C22" CornerRadius="10" BorderBrush="#2B313B" BorderThickness="1">
+   <DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="18,16,18,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="MATCH SCHEDULE" FontWeight="Bold" FontSize="13"/><TextBlock Text="Select matches to add them to your following list" Foreground="#929BA8" FontSize="11" Margin="0,4,0,0"/></StackPanel><Button Grid.Column="1" Content="＋  Follow selected" Click="Follow_Click"/></Grid>
+    <DataGrid x:Name="MatchesGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="10,0,10,10">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="MATCH" Binding="{Binding DisplayName}" Width="2.4*"/>
+      <DataGridTextColumn Header="EVENT" Binding="{Binding Event}" Width="1.2*"/>
+      <DataGridTextColumn Header="TIME" Binding="{Binding Time}" Width="1.1*"/>
+      <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="0.9*"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </DockPanel>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="2,12,2,0"><TextBlock x:Name="StatusText" Text="Ready" Foreground="#929BA8" FontSize="11"/><TextBlock DockPanel.Dock="Right" Text="Unofficial HLTV data viewer" Foreground="#65707D" FontSize="11"/></DockPanel>
+ </Grid>
+</Grid>
+</Window>

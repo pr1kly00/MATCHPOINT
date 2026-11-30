@@ -1,0 +1,8 @@
+<Application x:Class="MATCHPOINT.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+<Application.Resources>
+  <SolidColorBrush x:Key="Bg" Color="#101216"/><SolidColorBrush x:Key="Panel" Color="#181C22"/>
+  <SolidColorBrush x:Key="Panel2" Color="#20252D"/><SolidColorBrush x:Key="Line" Color="#2B313B"/>
+  <SolidColorBrush x:Key="Muted" Color="#929BA8"/><SolidColorBrush x:Key="Accent" Color="#D6FF3F"/>
+  <Style TargetType="Button"><Setter Property="Foreground" Value="#E9EDF2"/><Setter Property="Background" Value="#252B34"/><Setter Property="BorderBrush" Value="#343C48"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="14,9"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#E9EDF2"/></Style>
+</Application.Resources></Application>
